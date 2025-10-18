@@ -1,0 +1,32 @@
+.med-count-card {
+  
+  height: 125px;
+  
+  border-radius: 18px;
+  
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.med-count-label {
+  color: #a8f7cd;
+  font-size: 1.04em;
+  font-weight: 500;
+  margin-bottom: 9px;
+  letter-spacing: 0.5px;
+}
+
+.med-count-number {
+  font-size: 3.3em;
+  color: #ffffff;
+  font-family: 'Consolas', 'Courier New', monospace;
+  letter-spacing: 2px;
+  font-weight: 600;
+  line-height: 1;
+  margin-top: 2px;
+}

@@ -1,0 +1,27 @@
+.time-display {
+  display: flex;
+  align-items: baseline;    /* Align all units on the text baseline */
+  gap: 0.2rem;
+  font-family: 'Courier New', 'Consolas', monospace;
+  font-weight: 600;
+  flex-wrap: wrap;          /* Allow wrap if needed */
+}
+
+.time-unit {
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);  /* Reduce max size */
+  line-height: 1;                            /* Prevent extra height */
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 15px rgba(132, 0, 255, 0.4);
+  background: linear-gradient(180deg, #ffffff 0%, #d0c0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.time-colon {
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);  /* Match unit size */
+  color: rgba(132, 0, 255, 0.8);
+  animation: blink 1s ease-in-out infinite;
+  margin: 0 0.1rem;
+}

@@ -1,0 +1,92 @@
+.forgotpw-container {
+  position: absolute;      /* Ensures content overlays the background */
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.forgotpw-box {
+  background: rgba(255,255,255,0.98);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(60,60,60,0.06);
+  padding: 38px 40px 32px 40px;
+  min-width: 355px;
+  text-align: center;
+}
+
+.forgotpw-icon-wrap {
+  background: #f6f6f7;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 24px;
+}
+
+.forgotpw-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.forgotpw-desc {
+  font-size: 1rem;
+  color: #626262;
+  margin-bottom: 20px;
+}
+
+.forgotpw-form label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.forgotpw-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 1rem;
+  border: 1px solid #e2e2e2;
+  margin-bottom: 17px;
+  outline: none;
+}
+
+.forgotpw-btn {
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 0;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 7px;
+  transition: background 0.15s;
+}
+.forgotpw-btn:hover {
+  background: #222;
+}
+
+.forgotpw-back {
+  color: #626262;
+  text-decoration: none;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.forgotpw-back:hover {
+  text-decoration: underline;
+}

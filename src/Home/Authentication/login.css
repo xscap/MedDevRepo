@@ -1,0 +1,93 @@
+.login-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+.login-box {
+  background: #fff;
+  padding: 32px 24px;
+  border-radius: 18px;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.15);
+  min-width: 340px;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.login-box h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.login-subtext {
+  color: #888;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+.login-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.login-forgot {
+  font-size: 0.92rem;
+  color: #888;
+  cursor: pointer;
+}
+.login-btn,.login-google {
+  display: block;
+  text-align: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.login-actions{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.login-btn{
+  background-color: #000;
+  color: #fff;
+}
+.login-google{
+  background-color: #fff;
+  color: #000;
+  border: 1.5px solid #ccc;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #ddd;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+.login-signup {
+  position: absolute;
+  top: 24px;
+  right: 34px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.top-left-icon.to-white {
+  /* convert image to white while preserving transparency */
+  filter: brightness(0) invert(1);
+  /* optional tweaks if the result isn't perfect:
+     filter: grayscale(1) brightness(0) invert(1);
+     or adjust contrast/brightness as needed */
+
+    z-index: 101;
+}

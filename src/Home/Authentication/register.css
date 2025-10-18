@@ -1,0 +1,159 @@
+.patient-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 100;
+  padding: 32px 0;
+  overflow-y: auto;
+}
+
+/* Glassmorphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.patient-form {
+  padding: 32px 24px;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  width: 680px;
+  max-width: 96vw;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  transition: all 0.3s ease-in-out;
+}
+
+.form-heading {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #181818;
+  margin-bottom: 0;
+}
+
+.form-subtext {
+  text-align: center;
+  font-size: 1rem;
+  color: #555;
+  margin-top: -12px;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.form-column {
+  flex: 1 1 48%;
+  min-width: 215px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.patient-form label {
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #222;
+}
+
+.patient-form input[type="text"],
+.patient-form input[type="email"],
+.patient-form input[type="password"],
+.patient-form input[type="number"],
+.patient-form input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.patient-form input:focus {
+  border-color: #50c878;
+  box-shadow: 0 0 0 2px rgba(80, 200, 120, 0.25);
+  outline: none;
+}
+
+button.add-medicine {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: #50c878;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+button.add-medicine:hover {
+  background: #3da965;
+  transform: scale(1.05);
+}
+
+.save-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  background: linear-gradient(135deg, #181818, #3a3a3a);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-align: center;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #111, #333);
+}
+
+.login-signup {
+  position: absolute;
+  top: 24px;
+  right: 34px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.login-signup:hover {
+  color: #50c878;
+}
+
+/* Responsive for mobile */
+@media (max-width: 720px) {
+  .patient-form {
+    width: 92vw;
+    padding: 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-heading {
+    font-size: 1.5rem;
+  }
+
+  .form-subtext {
+    font-size: 0.9rem;
+  }
+}

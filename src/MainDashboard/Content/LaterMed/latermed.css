@@ -1,0 +1,63 @@
+.later-medicines-card {
+  
+  height: 232px; /* Adapt height as needed */
+
+  
+  border-radius: 18px;
+  
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 10px 20px;
+}
+
+.later-title {
+  font-size: 1.12em;
+  font-weight: 600;
+  color: #61e6b2;
+  margin-bottom: 8px;
+}
+
+.med-list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  /* Custom dark scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff #000000;
+  padding-right: 5px;
+}
+
+/* Chrome/Edge scrollbar */
+.med-list-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+.med-list-scroll::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 4px;
+}
+.med-list-scroll::-webkit-scrollbar-track {
+  background: #181a30;
+}
+
+.med-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(72, 195, 133, 0.07);
+  padding: 8px 4px;
+  margin-bottom: 6px;
+  border-radius: 7px;
+  font-size: 0.97em;
+}
+
+.med-name {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.med-time {
+  color: #ffffff;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 1em;
+  font-weight: 600;
+}
