@@ -1,10 +1,10 @@
 import React, { useState, useRef } from "react";
 import DarkVeil from "@/components/DarkVeil";
 import { Link, useNavigate } from "react-router-dom";
+import { auth, db } from "../Firebase/Firebase"; // ensure correct Firebase path
+import { doc, updateDoc, arrayUnion } from "firebase/firestore";
 import logo from "../../assets/Curozy.png";
 import "./addmedicine.css";
-
-const STORAGE_KEY = "medicines";
 
 const AddMedicine = () => {
   const navigate = useNavigate();
@@ -16,26 +16,19 @@ const AddMedicine = () => {
   const [notification, setNotification] = useState("");
   const notifyTimeoutRef = useRef(null);
 
-  const saveToStorage = (entry) => {
-    try {
-      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      existing.push({ ...entry, id: Date.now() });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
-    } catch (e) {
-      console.error("Failed to save medicine", e);
-    }
-  };
-
+  // ✅ Toast message helper
   const showNotification = (text, ms = 1200) => {
     setNotification(text);
     if (notifyTimeoutRef.current) clearTimeout(notifyTimeoutRef.current);
     notifyTimeoutRef.current = setTimeout(() => setNotification(""), ms);
   };
 
+  // ✅ Handle form input changes
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // ✅ Validate required fields
   const validate = () => {
     if (!formData.medicineName || !formData.timing) {
       alert("Please fill in all mandatory fields.");
@@ -44,27 +37,51 @@ const AddMedicine = () => {
     return true;
   };
 
-  const handleSave = () => {
+  // ✅ Save full medicine data (name + time + manufacturer)
+  const saveToFirestore = async (entry) => {
+    if (!auth.currentUser) {
+      alert("User not logged in");
+      return;
+    }
+
+    const userDocRef = doc(db, "users", auth.currentUser.uid);
+
+    try {
+      await updateDoc(userDocRef, {
+        medicines: arrayUnion({
+          name: entry.medicineName,
+          time: entry.timing,
+          manufacturer: entry.manufacturer || "",
+        }),
+      });
+    } catch (error) {
+      console.error("Failed to save medicine to Firestore:", error);
+      alert("Error saving medicine. Please try again.");
+    }
+  };
+
+  // ✅ Save and go back to dashboard
+  const handleSave = async () => {
     if (!validate()) return;
-    saveToStorage(formData);
-    showNotification("Medicine Saved");
-    // short delay so user sees notification before redirect
+    await saveToFirestore(formData);
+    showNotification("Medicine Saved ✅");
     setTimeout(() => {
       navigate("/dashboard");
     }, 800);
   };
 
-  const handleSaveAndAddMore = () => {
+  // ✅ Save and reset form for adding another medicine
+  const handleSaveAndAddMore = async () => {
     if (!validate()) return;
-    saveToStorage(formData);
-    showNotification("Medicine Saved");
-    // clear form ready for next entry
+    await saveToFirestore(formData);
+    showNotification("Medicine Saved ✅");
     setFormData({ medicineName: "", timing: "", manufacturer: "" });
   };
 
   return (
     <>
       <DarkVeil />
+
       <Link to="/">
         <img src={logo} alt="Curozy Logo" className="top-left-icon to-white" />
       </Link>
@@ -73,6 +90,7 @@ const AddMedicine = () => {
         <h2>Add Medicine Details</h2>
         <p>Enter the details below to save your medicine schedule</p>
 
+        {/* Medicine Name */}
         <div className="form-group">
           <label>
             Name of the Medicine<span className="required">*</span>
@@ -87,6 +105,7 @@ const AddMedicine = () => {
           />
         </div>
 
+        {/* Timing */}
         <div className="form-group">
           <label>
             Timing (24-hour format)<span className="required">*</span>
@@ -100,6 +119,7 @@ const AddMedicine = () => {
           />
         </div>
 
+        {/* Manufacturer */}
         <div className="form-group">
           <label>Medicine Manufacturer</label>
           <input
@@ -111,6 +131,7 @@ const AddMedicine = () => {
           />
         </div>
 
+        {/* Action Buttons */}
         <div className="button-group">
           <button className="save-btn" onClick={handleSave}>
             Save
@@ -121,11 +142,12 @@ const AddMedicine = () => {
         </div>
       </div>
 
+      {/* Back Navigation */}
       <Link to="/register">
         <div className="login-signup">Back To Register</div>
       </Link>
 
-      {/* simple toast notification */}
+      {/* ✅ Notification Toast */}
       {notification && (
         <div
           role="status"

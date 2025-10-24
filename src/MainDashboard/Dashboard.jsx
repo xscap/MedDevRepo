@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./dashboard.css";
 import MagicBento from "@/components/MagicBento";
 import Particles from "@/components/Particles";
@@ -6,9 +6,26 @@ import logo from "../../assets/Curozy.png";
 import samplePfp from "../../assets/king.png";
 import UserProfileModal from "../MainDashboard/Profile/UserProfile";
 import { Link } from "react-router-dom";
+import { auth, db } from "../Firebase/Firebase";
+import { doc, getDoc } from "firebase/firestore";
 
 const Dashboard = () => {
   const [showModal, setShowModal] = useState(false);
+  const [firstName, setFirstName] = useState("");
+
+  useEffect(() => {
+    // Fetch user's first name from Firestore
+    const fetchFirstName = async () => {
+      const user = auth.currentUser;
+      if (user) {
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        if (userDoc.exists()) {
+          setFirstName(userDoc.data().firstName || "");
+        }
+      }
+    };
+    fetchFirstName();
+  }, []);
 
   return (
     <div className="dashboard-container">
@@ -30,7 +47,9 @@ const Dashboard = () => {
         onClick={() => setShowModal(true)}
         style={{ cursor: "pointer" }}
       >
-        <span className="profile-name">Hello Arnab</span>
+        <span className="profile-name">
+          Hello{firstName && `, ${firstName}`}
+        </span>
         <img src={samplePfp} alt="Profile" className="profile-img-small" />
       </div>
 

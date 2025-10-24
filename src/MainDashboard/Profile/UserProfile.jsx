@@ -1,27 +1,72 @@
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { auth, db } from "../../Firebase/Firebase";
+import { doc, onSnapshot, updateDoc, arrayRemove } from "firebase/firestore";
 import "./userprofile.css";
 
-const DEFAULT_MEDICINES = ["Paracetamol", "Ibuprofen", "Amoxicillin"];
-
 const UserProfileModal = ({ isOpen, onClose }) => {
-  const [username] = useState("Aryan Ray");
-  const [profileImg, setProfileImg] = useState("https://randomuser.me/api/portraits/men/32.jpg");
-  const [medicines, setMedicines] = useState(DEFAULT_MEDICINES);
+  const [profile, setProfile] = useState({
+    displayName: "",
+    email: "",
+    photoURL: "",
+  });
+  const [medicines, setMedicines] = useState([]);
+  const [loading, setLoading] = useState(true);
   const fileInputRef = useRef(null);
 
-  const removeMedicine = (index) => {
-    setMedicines((prev) => prev.filter((_, i) => i !== index));
+  // ✅ Real-time listener for user data and medicines
+  useEffect(() => {
+    if (!isOpen || !auth.currentUser) return;
+
+    const user = auth.currentUser;
+    const userDocRef = doc(db, "users", user.uid);
+
+    const unsubscribe = onSnapshot(userDocRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        setProfile({
+          displayName:
+            data?.firstName && data?.lastName
+              ? `${data.firstName} ${data.lastName}`
+              : "",
+          email: user.email || "",
+          photoURL: data?.photoURL || user.photoURL || "",
+        });
+        setMedicines(data?.medicines || []);
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, [isOpen]);
+
+  // ✅ Remove medicine from Firestore
+  const removeMedicine = async (index) => {
+    if (!auth.currentUser) return;
+
+    const medicineToRemove = medicines[index];
+    const userDocRef = doc(db, "users", auth.currentUser.uid);
+
+    try {
+      await updateDoc(userDocRef, {
+        medicines: arrayRemove(medicineToRemove),
+      });
+
+      // Update UI immediately
+      setMedicines((prev) => prev.filter((_, i) => i !== index));
+    } catch (error) {
+      console.error("Error removing medicine:", error);
+      alert("Failed to remove medicine. Please try again.");
+    }
   };
 
- 
-
-  // Image upload handler
+  // ✅ Handle image upload (preview only)
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
       const reader = new FileReader();
-      reader.onloadend = () => setProfileImg(reader.result);
+      reader.onloadend = () =>
+        setProfile((prev) => ({ ...prev, photoURL: reader.result }));
       reader.readAsDataURL(file);
     }
   };
@@ -34,13 +79,28 @@ const UserProfileModal = ({ isOpen, onClose }) => {
 
   return (
     <div className="profile-modal-overlay" onClick={onClose}>
-      <div className="profile-modal-content card-futuristic animate-in" onClick={(e) => e.stopPropagation()}>
-        <button className="profile-modal-close" onClick={onClose}>×</button>
+      <div
+        className="profile-modal-content card-futuristic animate-in"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button className="profile-modal-close" onClick={onClose}>
+          ×
+        </button>
 
-        {/* Profile Image */}
+        {/* 🧑 Profile Image */}
         <div className="profile-img-container">
-          <img className="profile-img-big" src={profileImg} alt="Profile" />
-          <button className="edit-img-btn" onClick={handleEditClick}>✎</button>
+          {profile.photoURL ? (
+            <img
+              className="profile-img-big"
+              src={profile.photoURL}
+              alt="Profile"
+            />
+          ) : (
+            <div className="profile-img-placeholder"></div>
+          )}
+          <button className="edit-img-btn" onClick={handleEditClick}>
+            ✎
+          </button>
           <input
             type="file"
             accept="image/*"
@@ -50,31 +110,63 @@ const UserProfileModal = ({ isOpen, onClose }) => {
           />
         </div>
 
-        {/* Profile Info */}
+        {/* 🪪 Profile Info */}
         <div className="profile-details">
-          <h2>{username}</h2>
-          <p className="profile-username">User Email: ap@gm.com</p>
+          <h2>{profile.displayName || "Unnamed User"}</h2>
+          <p className="profile-username">
+            User Email: {profile.email || "Not Provided"}
+          </p>
         </div>
 
-        {/* Medicines List */}
+        {/* 💊 Medicines List */}
         <div className="medicines-list">
           <h3>Your Medicines</h3>
-          <ul>
-            {medicines.map((medicine, idx) => (
-              <li key={idx} className="medicine-item">
-                <span>{medicine}</span>
-                <button className="remove-medicine-btn" onClick={() => removeMedicine(idx)}>
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
+          {loading ? (
+            <p>Loading...</p>
+          ) : medicines.length > 0 ? (
+            <ul>
+              {medicines.map((medicine, idx) => {
+                const med =
+                  typeof medicine === "string"
+                    ? { name: medicine, manufacturer: "" }
+                    : medicine;
+
+                return (
+                  <li
+                    key={`${med.name}-${idx}`}
+                    className="medicine-item"
+                  >
+                    <div className="medicine-info">
+                      <span className="med-name">{med.name}</span>
+                      {med.manufacturer && (
+                        <span className="med-manufacturer">
+                          {med.manufacturer}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      className="remove-medicine-btn"
+                      onClick={() => removeMedicine(idx)}
+                    >
+                      Remove
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>No medicines added</p>
+          )}
         </div>
 
-        {/* Action Buttons */}
+        {/* ⚙️ Actions */}
         <div className="profile-actions">
-          <Link to ="/add-medicine" className="add-medicine-btn">Add Medicine</Link>
-          <Link to="/login" className="logout-btn">Logout</Link>
+          <Link to="/add-medicine" className="add-medicine-btn">
+            Add Medicine
+          </Link>
+          <Link to="/login" className="logout-btn">
+            Logout
+          </Link>
         </div>
       </div>
     </div>

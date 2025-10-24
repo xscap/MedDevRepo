@@ -1,7 +1,7 @@
 import React from "react";
 import "./medleft.css";
 
-const MedicineLeftCard = ({ count = 4 }) => {
+const MedicineLeftCard = ({ count = 0 }) => {
   return (
     <div className="med-left-card">
       
