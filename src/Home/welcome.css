@@ -125,3 +125,261 @@
   font-size: 1.4rem;
   font-weight: 600;
 }
+
+/* Mobile devices (up to 768px) */
+@media (max-width: 768px) {
+  .welcome-container {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  /* Logo - elder-friendly size */
+  .top-left-icon {
+    width: 80px;
+    top: 16px;
+    left: 16px;
+  }
+
+  /* Overlay adjustments */
+  .overlay {
+    padding: 180px 20px 40px; /* Top padding for logo clearance */
+    height: 100%;
+    justify-content: center;
+  }
+
+  /* Tagline - maintain gradient animation */
+  .overlay h1,
+  .tagline {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    max-width: 90%;
+    line-height: 1.3;
+  }
+
+  /* Tagtext */
+  .tagtext {
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    margin-bottom: 1.5rem;
+    max-width: 90%;
+  }
+
+  /* Button group - stack vertically for easier tapping */
+  .btn-group {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 350px;
+    padding: 0 20px;
+  }
+
+  /* Buttons - elder-friendly sizing */
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+    padding: 16px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    min-height: 56px; /* Minimum touch target */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  /* Maintain original colors and styles */
+  .primary-btn {
+    background: white;
+    color: black;
+    border: none;
+  }
+
+  .primary-btn:hover,
+  .primary-btn:active {
+    color: green;
+  }
+
+  .secondary-btn {
+    background: green;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .secondary-btn:hover,
+  .secondary-btn:active {
+    background: rgba(255, 255, 255, 0.2);
+    color: black;
+    border-color: green;
+  }
+}
+
+/* Small mobile devices (up to 480px) */
+@media (max-width: 480px) {
+  .top-left-icon {
+    width: 70px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .overlay {
+    padding: 100px 16px 32px;
+  }
+
+  .overlay h1,
+  .tagline {
+    font-size: 1.7rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .tagtext {
+    font-size: 1rem;
+    padding: 10px 16px;
+    margin-bottom: 1.2rem;
+  }
+
+  .btn-group {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    font-size: 1rem;
+    padding: 14px 24px;
+    min-height: 52px;
+  }
+}
+
+/* Tablet devices (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .top-left-icon {
+    width: 110px;
+    top: 18px;
+    left: 18px;
+  }
+
+  .overlay {
+    padding: 0 40px;
+  }
+
+  .overlay h1,
+  .tagline {
+    font-size: 2.5rem;
+    max-width: 700px;
+  }
+
+  .tagtext {
+    font-size: 1.3rem;
+    padding: 14px 22px;
+    max-width: 600px;
+  }
+
+  .btn-group {
+    flex-direction: row;
+    gap: 1.2rem;
+    max-width: 500px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    flex: 1;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    min-height: 56px;
+  }
+}
+
+/* Landscape orientation for mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .welcome-container {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .overlay {
+    padding: 160px 20px 30px;
+    justify-content: center;
+  }
+
+  .overlay h1,
+  .tagline {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .tagtext {
+    font-size: 1rem;
+    padding: 10px 18px;
+    margin-bottom: 1rem;
+  }
+
+  .btn-group {
+    flex-direction: row;
+    gap: 0.8rem;
+    max-width: 450px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    min-height: 48px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+
+  .top-left-icon {
+    width: 60px;
+    top: 12px;
+    left: 12px;
+  }
+}
+
+/* Enhanced touch interactions for all mobile/tablet */
+@media (max-width: 1024px) {
+  /* Remove tap highlight on mobile */
+  .primary-btn,
+  .secondary-btn,
+  .top-left-icon {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Better focus states for accessibility */
+  .primary-btn:focus-visible,
+  .secondary-btn:focus-visible {
+    outline: 3px solid green;
+    outline-offset: 3px;
+  }
+
+  /* Ensure gradient animation works smoothly on mobile */
+  .tagline {
+    background: linear-gradient(270deg, #0c8c36, #5153f0, #0c8c36);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradientMove 6s linear infinite;
+  }
+
+  /* Prevent text selection on buttons for better UX */
+  .primary-btn,
+  .secondary-btn {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Smooth transitions on touch */
+  .primary-btn:active {
+    transform: scale(0.98);
+  }
+
+  .secondary-btn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Ensure background animation doesn't affect performance */
+@media (max-width: 768px) {
+  .background {
+    will-change: transform;
+  }
+}

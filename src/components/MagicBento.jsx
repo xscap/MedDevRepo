@@ -30,7 +30,7 @@ const cardData = [
     color: "#060010",
     title: "Table of the Medicines",
     description: "Medicines formed in a table",
-    label: "Titles timing all will be present here",
+    label: "Current Medicine Status",
     component: CurrentMedicine,
     
   },
@@ -38,7 +38,7 @@ const cardData = [
     color: "#060010",
     title: "Doctors Talk",
     description: "Basically Gyan chodna hai yaha",
-    label: "Efficiency",
+    label: "Medicines List",
     component: LaterMedicinesCard,
   },
   {

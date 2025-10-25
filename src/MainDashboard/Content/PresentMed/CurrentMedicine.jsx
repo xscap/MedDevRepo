@@ -4,20 +4,21 @@ import { doc, onSnapshot, updateDoc } from "firebase/firestore";
 import "./currentmed.css";
 
 const CurrentMedicine = () => {
-  const [nextMedicine, setNextMedicine] = useState(null); // { name, time }
+  const [nextMedicine, setNextMedicine] = useState(null);
   const [mainCountdown, setMainCountdown] = useState("00:00:00");
   const [isTimeOver, setIsTimeOver] = useState(false);
   const [postTimeLeft, setPostTimeLeft] = useState("10:00");
-  const [status, setStatus] = useState(null); // "taken" | "not_taken" | null
+  const [status, setStatus] = useState(null);
+  const [selected, setSelected] = useState(""); // "yes" | "no"
   const mainTimerRef = useRef(null);
   const postTimerRef = useRef(null);
 
-  // ---------- Firestore listener to compute nextMedicine ----------
+  // -------- Firestore listener --------
   useEffect(() => {
     const user = auth.currentUser;
     if (!user) return;
-
     const userDocRef = doc(db, "users", user.uid);
+
     const unsub = onSnapshot(userDocRef, (docSnap) => {
       if (!docSnap.exists()) {
         setNextMedicine(null);
@@ -32,7 +33,6 @@ const CurrentMedicine = () => {
           : { name: m.name || "Unknown", time: m.time || "--:--" }
       );
 
-      // consider only valid times and sort ascending
       const valid = meds.filter((m) => m.time && m.time.includes(":"));
       valid.sort((a, b) => (a.time > b.time ? 1 : -1));
 
@@ -43,8 +43,6 @@ const CurrentMedicine = () => {
 
       const now = new Date();
       const nowMinutes = now.getHours() * 60 + now.getMinutes();
-
-      // find the first medicine strictly after current time
       const upcoming = valid.find((m) => {
         const [h, mm] = m.time.split(":").map(Number);
         const medMinutes = h * 60 + mm;
@@ -52,8 +50,8 @@ const CurrentMedicine = () => {
       });
 
       setNextMedicine(upcoming || null);
-      // reset state when medicines list changes
       setStatus(null);
+      setSelected("");
       setIsTimeOver(false);
       setPostTimeLeft("10:00");
       setMainCountdown("00:00:00");
@@ -64,7 +62,7 @@ const CurrentMedicine = () => {
     return () => unsub();
   }, []);
 
-  // ---------- Main countdown (to scheduled med time) ----------
+  // -------- Main countdown --------
   useEffect(() => {
     clearInterval(mainTimerRef.current);
     setIsTimeOver(false);
@@ -78,8 +76,7 @@ const CurrentMedicine = () => {
       const [h, m] = nextMedicine.time.split(":").map(Number);
       const target = new Date();
       target.setHours(h, m, 0, 0);
-
-      const diff = target - now; // ms
+      const diff = target - now;
 
       if (diff <= 0) {
         setMainCountdown("00:00:00");
@@ -95,18 +92,16 @@ const CurrentMedicine = () => {
       setMainCountdown(`${hours}:${minutes}:${seconds}`);
     };
 
-    tick(); // initial
+    tick();
     mainTimerRef.current = setInterval(tick, 1000);
-
     return () => clearInterval(mainTimerRef.current);
   }, [nextMedicine, status]);
 
-  // ---------- Post-1hr expiration: 10-minute countdown ----------
+  // -------- Post 10-min countdown --------
   useEffect(() => {
     clearInterval(postTimerRef.current);
     if (!isTimeOver || status) return;
 
-    // start 10-minute countdown
     let secondsLeft = 10 * 60;
     setPostTimeLeft(formatMMSS(secondsLeft));
 
@@ -123,14 +118,13 @@ const CurrentMedicine = () => {
     return () => clearInterval(postTimerRef.current);
   }, [isTimeOver, status]);
 
-  // ---------- Helpers ----------
+  // -------- Helpers --------
   function formatMMSS(sec) {
     const m = Math.floor(sec / 60).toString().padStart(2, "0");
     const s = (sec % 60).toString().padStart(2, "0");
     return `${m}:${s}`;
   }
 
-  // write a small record to user doc (adjust shape as you like)
   const writeStatusToFirestore = async (st) => {
     const user = auth.currentUser;
     if (!user || !nextMedicine) return;
@@ -150,38 +144,30 @@ const CurrentMedicine = () => {
     }
   };
 
-  // ---------- Actions ----------
-  // Yes → taken
-  const handleYes = async () => {
-    clearInterval(mainTimerRef.current);
-    clearInterval(postTimerRef.current);
-    setStatus("taken");
-    setIsTimeOver(false);
-    setMainCountdown("00:00:00");
-    await writeStatusToFirestore("taken");
-    // After marking, we simply wait; when the next medicine becomes within 1 hour the component will update
+  // -------- Actions --------
+  const handleRadioChange = async (value) => {
+    setSelected(value);
+
+    if (value === "yes") {
+      clearInterval(mainTimerRef.current);
+      clearInterval(postTimerRef.current);
+      setStatus("taken");
+      setIsTimeOver(false);
+      await writeStatusToFirestore("taken");
+    } else if (value === "no") {
+      // No → do not stop timer; wait till countdown reaches zero and 10-min starts
+      setStatus(null);
+    }
   };
 
-  // No → immediate mark not taken
-  const handleNo = async () => {
-    clearInterval(mainTimerRef.current);
-    clearInterval(postTimerRef.current);
-    setStatus("not_taken");
-    setIsTimeOver(false);
-    setMainCountdown("00:00:00");
-    await writeStatusToFirestore("not_taken");
-  };
-
-  // Auto mark not taken after post countdown
   const autoMarkNotTaken = async () => {
     setStatus("not_taken");
     await writeStatusToFirestore("not_taken");
   };
 
-  // ---------- Decide whether to show the card ----------
+  // -------- Show/hide logic --------
   const showCard = (() => {
     if (!nextMedicine || !nextMedicine.time) return false;
-    // compute difference in minutes
     const now = new Date();
     const [h, m] = nextMedicine.time.split(":").map(Number);
     const medTime = new Date();
@@ -199,46 +185,59 @@ const CurrentMedicine = () => {
             <span className="medicine-name">"{nextMedicine.name}"</span>
           </div>
 
-          {/* if already marked taken/not_taken, show summary */}
           {status === "taken" ? (
             <div className="taken-message">✅ Marked as taken</div>
           ) : status === "not_taken" ? (
             <div className="not-taken-message">❌ Marked as not taken</div>
           ) : isTimeOver ? (
-            // time over -> show 10-min post countdown (red) and allow Yes
             <>
               <div className="warning-text">⏰ Time's up! Take it now.</div>
               <div className="post-timer" style={{ color: "red", fontSize: 28 }}>
                 {postTimeLeft}
               </div>
-              <div style={{ marginTop: 12 }}>
-                <button className="yes-btn urgent" onClick={handleYes}>
-                  ✅ Yes, I took it
-                </button>
-                <button
-                  style={{ marginLeft: 8 }}
-                  className="no-btn"
-                  onClick={handleNo}
-                >
-                  ❌ No
-                </button>
+              <div className="radio-group">
+                <label>
+                  <input
+                    type="radio"
+                    value="yes"
+                    checked={selected === "yes"}
+                    onChange={() => handleRadioChange("yes")}
+                  />
+                  Yes
+                </label>
+                <label style={{ marginLeft: "1rem" }}>
+                  <input
+                    type="radio"
+                    value="no"
+                    checked={selected === "no"}
+                    onChange={() => handleRadioChange("no")}
+                  />
+                  No
+                </label>
               </div>
             </>
           ) : (
-            // main countdown active -> show time & Yes/No
             <>
               <div className="time-left" style={{ fontSize: 28 }}>{mainCountdown}</div>
-              <div style={{ marginTop: 12 }}>
-                <button className="yes-btn" onClick={handleYes}>
-                  ✅ Yes, I took it
-                </button>
-                <button
-                  style={{ marginLeft: 8 }}
-                  className="no-btn"
-                  onClick={handleNo}
-                >
-                  ❌ No
-                </button>
+              <div className="radio-group">
+                <label>
+                  <input
+                    type="radio"
+                    value="yes"
+                    checked={selected === "yes"}
+                    onChange={() => handleRadioChange("yes")}
+                  />
+                  Yes
+                </label>
+                <label style={{ marginLeft: "1rem" }}>
+                  <input
+                    type="radio"
+                    value="no"
+                    checked={selected === "no"}
+                    onChange={() => handleRadioChange("no")}
+                  />
+                  No
+                </label>
               </div>
             </>
           )}
