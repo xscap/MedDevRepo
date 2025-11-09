@@ -189,7 +189,7 @@ const Register = () => {
         </form>
 
         <Link to="/login">
-          <div className="login-signup">Login</div>
+          <div className="login-signup-r">Login</div>
         </Link>
       </div>
     </>

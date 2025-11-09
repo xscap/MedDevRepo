@@ -73,7 +73,7 @@
   margin-bottom: 16px;
   font-size: 1rem;
 }
-.login-signup {
+.login-signup-l {
   position: absolute;
   top: 24px;
   right: 34px;
@@ -91,4 +91,98 @@
 
     z-index: 101;
 }
+
+/* login-mobile.css */
+/* This file handles mobile responsiveness for the Login page */
+
+@media (max-width: 768px) {
+  .login-overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 350px;
+    padding: 25px;
+    background: transparent;
+    border-radius: 16px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    /* backdrop-filter: blur(10px); */
+  }
+
+  .login-box h2 {
+    font-size: 1.4rem;
+    text-align: center;
+    padding-top: 50px;
+  }
+
+  .login-subtext {
+    font-size: 0.9rem;
+    text-align: center;
+    color:  #ffffff;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  input {
+    padding: 10px 14px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  .login-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .login-forgot {
+    font-size: 0.8rem;
+    text-decoration: underline;
+    color: #000000
+  }
+
+  .login-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .login-btn,
+  .login-google {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 25px;
+  }
+
+  .login-signup-l {
+    margin-top: -20px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .top-left-icon {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 100px;
+    height: auto;
+    margin-top: -20px;
+  }
+}
+
 

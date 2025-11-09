@@ -144,7 +144,7 @@ const AddMedicine = () => {
 
       {/* Back Navigation */}
       <Link to="/register">
-        <div className="login-signup">Back To Register</div>
+        <div className="login-signup-addm">Back To Register</div>
       </Link>
 
       {/* ✅ Notification Toast */}

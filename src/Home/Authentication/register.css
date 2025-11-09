@@ -123,7 +123,7 @@ button.add-medicine:hover {
   background: linear-gradient(135deg, #111, #333);
 }
 
-.login-signup {
+.login-signup-r {
   position: absolute;
   top: 24px;
   right: 34px;
@@ -133,7 +133,7 @@ button.add-medicine:hover {
   font-size: 1rem;
 }
 
-.login-signup:hover {
+.login-signup-r:hover {
   color: #50c878;
 }
 
@@ -156,4 +156,13 @@ button.add-medicine:hover {
   .form-subtext {
     font-size: 0.9rem;
   }
+
+  .top-left-icon {
+    position: absolute;
+    top: 15px;
+    left: -1px;
+    width: 100px;
+    height: auto;
+    margin-top: -24px;
+    }
 }

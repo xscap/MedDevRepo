@@ -92,7 +92,7 @@ const Login = () => {
           </form>
 
           <Link to="/register">
-            <div className="login-signup">Sign Up</div>
+            <div className="login-signup-l">Sign Up</div>
           </Link>
         </div>
       </div>
